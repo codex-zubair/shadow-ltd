@@ -1,0 +1,817 @@
+/* ==========================================================================
+   Shadow LTD — Executive Team Page
+   Mobile-First Dark Corporate Tech Design System
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #070B14;
+  --bg-surface: rgba(14, 21, 37, 0.78);
+  --bg-surface-solid: #0E1525;
+  --bg-surface-hover: #131C31;
+  --bg-slot: #0A101D;
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-faint: rgba(148, 163, 184, 0.09);
+  --border-founder: rgba(201, 169, 110, 0.24);
+  --border-founder-hover: rgba(201, 169, 110, 0.46);
+  --border-cofounder: rgba(148, 163, 184, 0.18);
+  --border-cofounder-hover: rgba(96, 165, 250, 0.42);
+
+  /* Typography */
+  --text-primary: #F8FAFC;
+  --text-body: #CBD5E1;
+  --text-secondary: #94A3B8;
+  --text-muted: #7C8EA6;
+
+  /* Accents */
+  --accent-blue: #3B82F6;
+  --accent-blue-soft: #60A5FA;
+  --accent-blue-text: #93C5FD;
+  --accent-blue-bg: rgba(59, 130, 246, 0.10);
+  --accent-blue-border: rgba(59, 130, 246, 0.30);
+
+  --accent-gold: #C9A96E;
+  --accent-gold-light: #E2C992;
+  --accent-gold-bg: rgba(201, 169, 110, 0.10);
+  --accent-gold-border: rgba(201, 169, 110, 0.32);
+
+  /* Typefaces */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Ambient Atmospheric Backdrop */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 160vw);
+  height: 540px;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 20%,
+    rgba(59, 130, 246, 0.11) 0%,
+    rgba(201, 169, 110, 0.035) 42%,
+    transparent 72%
+  );
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 10%, transparent 78%);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+/* ==========================================================================
+   1. Minimal Sticky Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 11, 20, 0.80);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.header-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 200ms ease;
+}
+
+.brand:hover {
+  opacity: 0.92;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #131C31 0%, #0A101D 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand-primary {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.brand-suffix {
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-gold-light);
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(201, 169, 110, 0.75);
+}
+
+/* ==========================================================================
+   2. Hero Section
+   ========================================================================== */
+.hero {
+  padding-top: 48px;
+  padding-bottom: 12px;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.eyebrow-blue {
+  color: var(--accent-blue-soft);
+}
+
+.eyebrow-gold {
+  color: var(--accent-gold);
+}
+
+.hero-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(31px, 8.2vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #D8E2F0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  margin-top: 18px;
+  max-width: 600px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  letter-spacing: -0.005em;
+}
+
+/* Venture Metadata Strip */
+.venture-strip {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(14, 21, 37, 0.56);
+  border: 1px solid var(--border-subtle);
+}
+
+.venture-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.venture-item dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.venture-item dd {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.section-rule {
+  margin-top: 40px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.34) 0%,
+    rgba(148, 163, 184, 0.14) 48%,
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   3. Leadership Section (Executive Anchor)
+   ========================================================================== */
+.leadership {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.section-header {
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 6vw, 31px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.section-intro {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Executive Profile Cards */
+.leader-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 28, 49, 0.86) 0%,
+    rgba(14, 21, 37, 0.94) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition:
+    transform 260ms var(--ease-executive),
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background 260ms ease;
+}
+
+.leader-card--founder {
+  border: 1px solid var(--border-founder);
+  box-shadow: 0 12px 36px -22px rgba(201, 169, 110, 0.28);
+}
+
+.leader-card--cofounder {
+  border: 1px solid var(--border-cofounder);
+  box-shadow: 0 12px 36px -22px rgba(59, 130, 246, 0.24);
+}
+
+/* Subtle 1px top-edge light rim */
+.card-rim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+}
+
+.card-rim--gold {
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgba(226, 201, 146, 0.55) 50%,
+    transparent 94%
+  );
+}
+
+.card-rim--blue {
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgba(96, 165, 250, 0.48) 50%,
+    transparent 94%
+  );
+}
+
+/* Interactive pointer spotlight (desktop only) */
+.card-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 255, 255, 0.045),
+    transparent 65%
+  );
+}
+
+/* Profile Header */
+.leader-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Circular Avatar Placeholder (Ready for <img> swap) */
+.avatar {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 25%, #18233C 0%, #0A101D 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar--gold {
+  border: 1.5px solid rgba(201, 169, 110, 0.46);
+  box-shadow:
+    0 0 0 4px rgba(201, 169, 110, 0.07),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.avatar--blue {
+  border: 1.5px solid rgba(96, 165, 250, 0.40);
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, 0.07),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.avatar-monogram {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.avatar--gold .avatar-monogram {
+  color: var(--accent-gold-light);
+}
+
+.avatar--blue .avatar-monogram {
+  color: var(--accent-blue-text);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Leader Identity Block */
+.leader-identity {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.role-badge--gold {
+  background: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
+  color: var(--accent-gold-light);
+}
+
+.role-badge--blue {
+  background: var(--accent-blue-bg);
+  border: 1px solid var(--accent-blue-border);
+  color: var(--accent-blue-text);
+}
+
+.leader-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.leader-domain {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.card-divider {
+  position: relative;
+  z-index: 1;
+  margin: 20px 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.16) 0%,
+    rgba(148, 163, 184, 0.06) 100%
+  );
+}
+
+.leader-bio {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--text-body);
+}
+
+.leader-pillars {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-faint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.leader-pillars li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.leader-pillars li:not(:last-child)::after {
+  content: "\00B7";
+  margin-inline: 9px;
+  color: rgba(148, 163, 184, 0.35);
+}
+
+/* ==========================================================================
+   4. Minimal Footer
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border-faint);
+}
+
+.footer-inner {
+  padding-top: 26px;
+  padding-bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.footer-copy {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-domain {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  transition: color 200ms ease;
+}
+
+.footer-domain:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   5. Responsive Breakpoints (Tablet & Desktop)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .venture-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 18px 22px;
+  }
+
+  .venture-item:not(:first-child) {
+    padding-left: 20px;
+    border-left: 1px solid var(--border-faint);
+  }
+
+  .venture-item:not(:last-child) {
+    padding-right: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    height: 72px;
+  }
+
+  .brand-text {
+    font-size: 17px;
+  }
+
+  .header-badge {
+    font-size: 11px;
+    padding: 6px 13px;
+  }
+
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 16px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  .hero-subtitle {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  .section-rule {
+    margin-top: 56px;
+  }
+
+  .leadership {
+    padding-top: 56px;
+    padding-bottom: 92px;
+  }
+
+  .section-header {
+    margin-bottom: 38px;
+  }
+
+  .section-intro {
+    font-size: 15.5px;
+  }
+
+  .leadership-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .leader-card {
+    padding: 32px;
+  }
+
+  .leader-header {
+    gap: 20px;
+  }
+
+  .avatar {
+    width: 82px;
+    height: 82px;
+  }
+
+  .avatar-monogram {
+    font-size: 24px;
+  }
+
+  .leader-name {
+    font-size: 23px;
+  }
+
+  .leader-bio {
+    font-size: 15px;
+  }
+
+  .footer-inner {
+    padding-top: 30px;
+    padding-bottom: 42px;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+  }
+
+  .footer-domain {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+
+/* ==========================================================================
+   6. Restrained Executive Motion & Pointer Hover
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .leader-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .leader-card--founder:hover {
+    border-color: var(--border-founder-hover);
+    box-shadow: 0 20px 48px -20px rgba(201, 169, 110, 0.30);
+  }
+
+  .leader-card--cofounder:hover {
+    border-color: var(--border-cofounder-hover);
+    box-shadow: 0 20px 48px -20px rgba(59, 130, 246, 0.28);
+  }
+
+  .leader-card:hover .card-spotlight {
+    opacity: 1;
+  }
+}
+
+/* Progressive enhancement: only animate when JS marks document ready */
+.js-ready .reveal-load,
+.js-ready .reveal-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.js-ready .reveal-load.is-visible,
+.js-ready .reveal-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 560ms var(--ease-executive) var(--delay, 0ms),
+    transform 560ms var(--ease-executive) var(--delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready .reveal-load,
+  .js-ready .reveal-scroll,
+  .js-ready .reveal-load.is-visible,
+  .js-ready .reveal-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .leader-card:hover {
+    transform: none;
+  }
+}
