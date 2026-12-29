@@ -14,7 +14,7 @@
       });
     });
 
-    // Scroll-triggered reveals for leadership section
+    // Scroll-triggered reveals for team, work, and policy sections
     const scrollTargets = document.querySelectorAll('.reveal-scroll');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -26,7 +26,7 @@
             }
           });
         },
-        { threshold: 0.14, rootMargin: '0px 0px -24px 0px' }
+        { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
       );
 
       scrollTargets.forEach((el) => observer.observe(el));
@@ -35,9 +35,10 @@
     }
   }
 
-  // 2. Subtle Pointer Spotlight on Executive Cards (Desktop Pointer Only)
+  // 2. Subtle Pointer Spotlight on Interactive Cards (Desktop Pointer Only)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.leader-card').forEach((card) => {
+    document.querySelectorAll('.leader-card, .craft-card').forEach((card) => {
+      if (!card.querySelector('.card-spotlight')) return;
       card.addEventListener('pointermove', (event) => {
         const rect = card.getBoundingClientRect();
         const x = event.clientX - rect.left;

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Shadow LTD — Executive Team Page
-   Mobile-First Dark Corporate Tech Design System
+   Shadow LTD — Independent Freelance App Hub & Google Play Policy Center
+   Mobile-First Warm Dark Design System
    ========================================================================== */
 
 :root {
@@ -14,10 +14,12 @@
   /* Borders */
   --border-subtle: rgba(148, 163, 184, 0.14);
   --border-faint: rgba(148, 163, 184, 0.09);
-  --border-founder: rgba(201, 169, 110, 0.24);
-  --border-founder-hover: rgba(201, 169, 110, 0.46);
+  --border-founder: rgba(212, 168, 95, 0.24);
+  --border-founder-hover: rgba(212, 168, 95, 0.46);
   --border-cofounder: rgba(148, 163, 184, 0.18);
   --border-cofounder-hover: rgba(96, 165, 250, 0.42);
+  --border-emerald: rgba(52, 211, 153, 0.24);
+  --border-emerald-hover: rgba(52, 211, 153, 0.44);
 
   /* Typography */
   --text-primary: #F8FAFC;
@@ -25,17 +27,24 @@
   --text-secondary: #94A3B8;
   --text-muted: #7C8EA6;
 
-  /* Accents */
+  /* Accents — Blue (Craft & Tech) */
   --accent-blue: #3B82F6;
   --accent-blue-soft: #60A5FA;
   --accent-blue-text: #93C5FD;
   --accent-blue-bg: rgba(59, 130, 246, 0.10);
   --accent-blue-border: rgba(59, 130, 246, 0.30);
 
-  --accent-gold: #C9A96E;
-  --accent-gold-light: #E2C992;
-  --accent-gold-bg: rgba(201, 169, 110, 0.10);
-  --accent-gold-border: rgba(201, 169, 110, 0.32);
+  /* Accents — Warm Amber-Gold (Ownership & Trust) */
+  --accent-gold: #D4A85F;
+  --accent-gold-light: #F0CE8E;
+  --accent-gold-bg: rgba(212, 168, 95, 0.10);
+  --accent-gold-border: rgba(212, 168, 95, 0.32);
+
+  /* Accents — Calm Emerald (Active / Work From Home / Next Chapter) */
+  --accent-emerald: #34D399;
+  --accent-emerald-light: #6EE7B7;
+  --accent-emerald-bg: rgba(52, 211, 153, 0.10);
+  --accent-emerald-border: rgba(52, 211, 153, 0.28);
 
   /* Typefaces */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -109,9 +118,10 @@ ul {
   height: 540px;
   background: radial-gradient(
     ellipse 70% 55% at 50% 20%,
-    rgba(59, 130, 246, 0.11) 0%,
-    rgba(201, 169, 110, 0.035) 42%,
-    transparent 72%
+    rgba(59, 130, 246, 0.10) 0%,
+    rgba(212, 168, 95, 0.04) 40%,
+    rgba(52, 211, 153, 0.025) 60%,
+    transparent 76%
   );
 }
 
@@ -135,13 +145,13 @@ ul {
 }
 
 /* ==========================================================================
-   1. Minimal Sticky Header
+   1. Minimal Sticky Header & Inline Nav
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 11, 20, 0.80);
+  background: rgba(7, 11, 20, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-faint);
@@ -158,8 +168,9 @@ ul {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   transition: opacity 200ms ease;
+  flex-shrink: 0;
 }
 
 .brand:hover {
@@ -189,7 +200,7 @@ ul {
   align-items: baseline;
   gap: 5px;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -201,34 +212,58 @@ ul {
 
 .brand-suffix {
   font-weight: 500;
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 0.07em;
   color: var(--text-secondary);
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-nav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 200ms ease;
+  white-space: nowrap;
+}
+
+.header-nav a:hover {
+  color: var(--text-primary);
+}
+
 .header-badge {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 7px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 9999px;
-  background: var(--accent-gold-bg);
-  border: 1px solid var(--accent-gold-border);
+  background: var(--accent-emerald-bg);
+  border: 1px solid var(--accent-emerald-border);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--accent-gold-light);
+  color: var(--accent-emerald-light);
   white-space: nowrap;
 }
 
 .badge-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 9999px;
-  background: var(--accent-gold);
-  box-shadow: 0 0 8px rgba(201, 169, 110, 0.75);
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.72);
 }
 
 /* ==========================================================================
@@ -240,7 +275,7 @@ ul {
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .eyebrow {
@@ -249,7 +284,7 @@ ul {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
 .eyebrow-blue {
@@ -260,12 +295,16 @@ ul {
   color: var(--accent-gold);
 }
 
+.eyebrow-emerald {
+  color: var(--accent-emerald-light);
+}
+
 .hero-title {
   margin-top: 14px;
   font-family: var(--font-display);
-  font-size: clamp(31px, 8.2vw, 52px);
+  font-size: clamp(30px, 8vw, 50px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   background: linear-gradient(180deg, #FFFFFF 0%, #D8E2F0 100%);
   -webkit-background-clip: text;
@@ -275,22 +314,77 @@ ul {
 
 .hero-subtitle {
   margin-top: 18px;
-  max-width: 600px;
+  max-width: 640px;
   font-size: 15.5px;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--text-secondary);
   letter-spacing: -0.005em;
 }
 
-/* Venture Metadata Strip */
+/* Hero Action Buttons */
+.hero-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    transform 200ms var(--ease-executive),
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.40);
+  color: #E0EEFF;
+  box-shadow: 0 8px 24px -14px rgba(59, 130, 246, 0.55);
+}
+
+.btn-primary:hover {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(147, 197, 253, 0.58);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(14, 21, 37, 0.62);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-body);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-surface-hover);
+  border-color: rgba(148, 163, 184, 0.30);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+/* Rhythm Metadata Strip */
 .venture-strip {
-  margin-top: 28px;
+  margin-top: 30px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(14, 21, 37, 0.56);
+  background: rgba(14, 21, 37, 0.58);
   border: 1px solid var(--border-subtle);
 }
 
@@ -322,21 +416,15 @@ ul {
   background: linear-gradient(
     90deg,
     rgba(59, 130, 246, 0.34) 0%,
-    rgba(148, 163, 184, 0.14) 48%,
+    rgba(212, 168, 95, 0.22) 38%,
+    rgba(148, 163, 184, 0.10) 68%,
     transparent 100%
   );
 }
 
-/* ==========================================================================
-   3. Leadership Section (Executive Anchor)
-   ========================================================================== */
-.leadership {
-  padding-top: 40px;
-  padding-bottom: 64px;
-}
-
+/* Shared Section Headers */
 .section-header {
-  max-width: 620px;
+  max-width: 640px;
   margin-bottom: 28px;
 }
 
@@ -353,8 +441,16 @@ ul {
 .section-intro {
   margin-top: 10px;
   font-size: 14.5px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   3. Team Section (The Two of Us — Neeraj Kumar & MD Zubair Alam Roktim)
+   ========================================================================== */
+.leadership {
+  padding-top: 44px;
+  padding-bottom: 28px;
 }
 
 .leadership-grid {
@@ -363,7 +459,6 @@ ul {
   gap: 20px;
 }
 
-/* Executive Profile Cards */
 .leader-card {
   position: relative;
   display: flex;
@@ -387,7 +482,7 @@ ul {
 
 .leader-card--founder {
   border: 1px solid var(--border-founder);
-  box-shadow: 0 12px 36px -22px rgba(201, 169, 110, 0.28);
+  box-shadow: 0 12px 36px -22px rgba(212, 168, 95, 0.28);
 }
 
 .leader-card--cofounder {
@@ -409,7 +504,7 @@ ul {
   background: linear-gradient(
     90deg,
     transparent 6%,
-    rgba(226, 201, 146, 0.55) 50%,
+    rgba(240, 206, 142, 0.55) 50%,
     transparent 94%
   );
 }
@@ -419,6 +514,15 @@ ul {
     90deg,
     transparent 6%,
     rgba(96, 165, 250, 0.48) 50%,
+    transparent 94%
+  );
+}
+
+.card-rim--emerald {
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgba(110, 231, 183, 0.52) 50%,
     transparent 94%
   );
 }
@@ -437,7 +541,6 @@ ul {
   );
 }
 
-/* Profile Header */
 .leader-header {
   position: relative;
   z-index: 1;
@@ -446,7 +549,6 @@ ul {
   gap: 16px;
 }
 
-/* Circular Avatar Placeholder (Ready for <img> swap) */
 .avatar {
   position: relative;
   width: 72px;
@@ -461,9 +563,9 @@ ul {
 }
 
 .avatar--gold {
-  border: 1.5px solid rgba(201, 169, 110, 0.46);
+  border: 1.5px solid rgba(212, 168, 95, 0.48);
   box-shadow:
-    0 0 0 4px rgba(201, 169, 110, 0.07),
+    0 0 0 4px rgba(212, 168, 95, 0.07),
     inset 0 1px 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -497,7 +599,6 @@ ul {
   display: block;
 }
 
-/* Leader Identity Block */
 .leader-identity {
   min-width: 0;
   display: flex;
@@ -514,7 +615,7 @@ ul {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   line-height: 1.3;
 }
@@ -529,6 +630,12 @@ ul {
   background: var(--accent-blue-bg);
   border: 1px solid var(--accent-blue-border);
   color: var(--accent-blue-text);
+}
+
+.role-badge--emerald {
+  background: var(--accent-emerald-bg);
+  border: 1px solid var(--accent-emerald-border);
+  color: var(--accent-emerald-light);
 }
 
 .leader-name {
@@ -597,7 +704,459 @@ ul {
 }
 
 /* ==========================================================================
-   4. Minimal Footer
+   4. What We Do & Future Horizon Grid
+   ========================================================================== */
+.craft {
+  padding-top: 52px;
+  padding-bottom: 28px;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.craft-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(14, 21, 37, 0.72);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition:
+    transform 240ms var(--ease-executive),
+    border-color 240ms ease,
+    background 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.craft-card--horizon {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 32, 34, 0.62) 0%,
+    rgba(14, 21, 37, 0.88) 100%
+  );
+  border-color: var(--border-emerald);
+}
+
+.craft-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.craft-step {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--accent-blue-soft);
+}
+
+.craft-card--horizon .craft-step {
+  color: var(--accent-emerald-light);
+}
+
+.craft-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.craft-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   5. Google Play Compliance & Per-App Policies Hub
+   ========================================================================== */
+.policies {
+  padding-top: 52px;
+  padding-bottom: 72px;
+}
+
+.publisher-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(14, 21, 37, 0.72);
+  border: 1px solid var(--border-founder);
+  margin-bottom: 22px;
+}
+
+.publisher-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.publisher-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.publisher-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.publisher-value a {
+  color: var(--accent-blue-text);
+  transition: color 200ms ease;
+}
+
+.publisher-value a:hover {
+  color: #FFFFFF;
+}
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.policy-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(14, 21, 37, 0.78);
+  border: 1px solid var(--border-subtle);
+  transition:
+    transform 240ms var(--ease-executive),
+    border-color 240ms ease,
+    background 240ms ease;
+}
+
+.policy-card:hover {
+  background: var(--bg-surface-hover);
+  border-color: rgba(96, 165, 250, 0.36);
+  transform: translateY(-2px);
+}
+
+.policy-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.policy-card-title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.policy-card-copy {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.policy-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent-blue-text);
+}
+
+/* Per-App Legal Directory */
+.apps-directory {
+  margin-top: 26px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(10, 16, 29, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.apps-directory-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.apps-directory-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.apps-directory-note {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.app-policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-policy-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(14, 21, 37, 0.72);
+  border: 1px solid var(--border-faint);
+}
+
+.app-policy-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-policy-name-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-policy-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.app-policy-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.app-policy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.10);
+  border: 1px solid rgba(59, 130, 246, 0.26);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-blue-text);
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.pill-link:hover {
+  background: rgba(59, 130, 246, 0.20);
+  border-color: rgba(147, 197, 253, 0.45);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   6. Legal Document Pages (Terms & Privacy)
+   ========================================================================== */
+.legal-page {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+
+.legal-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.legal-top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 180ms ease;
+}
+
+.back-link:hover {
+  color: var(--text-primary);
+}
+
+.legal-header {
+  margin-bottom: 26px;
+}
+
+.legal-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6.5vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.legal-meta {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legal-callout {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(14, 21, 37, 0.85);
+  border: 1px solid var(--border-founder);
+  margin-bottom: 28px;
+}
+
+.legal-callout-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 12px;
+}
+
+.legal-callout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.legal-callout-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.legal-callout-row strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.legal-callout-row span,
+.legal-callout-row a {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.legal-callout-row a {
+  color: var(--accent-blue-text);
+}
+
+.legal-callout-row a:hover {
+  color: #FFFFFF;
+}
+
+.legal-card {
+  padding: 26px 22px;
+  border-radius: 18px;
+  background: rgba(14, 21, 37, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.legal-prose {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+.legal-prose h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.legal-prose h2:first-child {
+  margin-top: 0;
+}
+
+.legal-prose p {
+  margin-bottom: 12px;
+}
+
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-bottom: 14px;
+}
+
+.legal-prose li {
+  margin-bottom: 6px;
+}
+
+.legal-prose a {
+  color: var(--accent-blue-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-prose a:hover {
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   7. Minimal Honest Footer
    ========================================================================== */
 .site-footer {
   position: relative;
@@ -610,9 +1169,24 @@ ul {
   padding-bottom: 34px;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.footer-disclosure {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
 }
 
@@ -621,23 +1195,28 @@ ul {
   color: var(--text-muted);
 }
 
-.footer-domain {
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--text-secondary);
-  transition: color 200ms ease;
 }
 
-.footer-domain:hover {
+.footer-links a:hover {
   color: var(--text-primary);
 }
 
 /* ==========================================================================
-   5. Responsive Breakpoints (Tablet & Desktop)
+   8. Responsive Breakpoints (Tablet & Desktop)
    ========================================================================== */
 @media (min-width: 640px) {
-  .container {
+  .container,
+  .legal-container {
     padding-inline: 32px;
   }
 
@@ -656,7 +1235,32 @@ ul {
     padding-right: 16px;
   }
 
-  .footer-inner {
+  .publisher-banner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 22px 24px;
+  }
+
+  .legal-callout-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 24px;
+  }
+
+  .legal-card {
+    padding: 36px 38px;
+  }
+
+  .app-policy-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-disclosure {
+    text-align: left;
+  }
+
+  .footer-bottom {
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
@@ -672,13 +1276,20 @@ ul {
     font-size: 17px;
   }
 
+  .header-nav {
+    gap: 22px;
+  }
+
+  .header-nav a {
+    font-size: 14px;
+  }
+
   .header-badge {
-    font-size: 11px;
-    padding: 6px 13px;
+    display: inline-flex;
   }
 
   .hero {
-    padding-top: 84px;
+    padding-top: 82px;
     padding-bottom: 16px;
   }
 
@@ -688,7 +1299,7 @@ ul {
 
   .hero-subtitle {
     margin-top: 20px;
-    font-size: 18px;
+    font-size: 17.5px;
   }
 
   .section-rule {
@@ -696,21 +1307,37 @@ ul {
   }
 
   .leadership {
-    padding-top: 56px;
+    padding-top: 60px;
+    padding-bottom: 36px;
+  }
+
+  .craft {
+    padding-top: 64px;
+    padding-bottom: 36px;
+  }
+
+  .policies {
+    padding-top: 64px;
     padding-bottom: 92px;
   }
 
   .section-header {
-    margin-bottom: 38px;
+    margin-bottom: 36px;
   }
 
   .section-intro {
     font-size: 15.5px;
   }
 
-  .leadership-grid {
+  .leadership-grid,
+  .policy-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+  }
+
+  .craft-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
 
   .leader-card {
@@ -742,14 +1369,6 @@ ul {
     padding-top: 30px;
     padding-bottom: 42px;
   }
-
-  .footer-copy {
-    font-size: 13px;
-  }
-
-  .footer-domain {
-    font-size: 12.5px;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -759,16 +1378,17 @@ ul {
 }
 
 /* ==========================================================================
-   6. Restrained Executive Motion & Pointer Hover
+   9. Restrained Motion & Pointer Hover
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
-  .leader-card:hover {
+  .leader-card:hover,
+  .craft-card:hover {
     transform: translateY(-3px);
   }
 
   .leader-card--founder:hover {
     border-color: var(--border-founder-hover);
-    box-shadow: 0 20px 48px -20px rgba(201, 169, 110, 0.30);
+    box-shadow: 0 20px 48px -20px rgba(212, 168, 95, 0.30);
   }
 
   .leader-card--cofounder:hover {
@@ -776,7 +1396,18 @@ ul {
     box-shadow: 0 20px 48px -20px rgba(59, 130, 246, 0.28);
   }
 
-  .leader-card:hover .card-spotlight {
+  .craft-card:hover {
+    border-color: rgba(96, 165, 250, 0.32);
+    background: var(--bg-surface-hover);
+  }
+
+  .craft-card--horizon:hover {
+    border-color: var(--border-emerald-hover);
+    box-shadow: 0 18px 40px -22px rgba(52, 211, 153, 0.32);
+  }
+
+  .leader-card:hover .card-spotlight,
+  .craft-card:hover .card-spotlight {
     opacity: 1;
   }
 }
@@ -811,7 +1442,10 @@ ul {
     transition: none;
   }
 
-  .leader-card:hover {
+  .leader-card:hover,
+  .craft-card:hover,
+  .policy-card:hover,
+  .btn:hover {
     transform: none;
   }
 }
